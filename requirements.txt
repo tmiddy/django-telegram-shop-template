@@ -1,0 +1,27 @@
+
+
+# Django & Web
+django~=5.0
+whitenoise~=6.6.0
+python-dotenv~=1.0.1
+gunicorn~=22.0.0 # Рекомендуется для продакшена, хотя для старта не обязателен
+
+# Telegram Bot
+python-telegram-bot[httpx]~=21.0
+
+# Database & Async
+asgiref~=3.8.1
+
+# Scheduler
+apscheduler~=3.10.4
+django-apscheduler~=0.6.2
+
+# Payment Gateway
+yookassa~=2.14.0
+
+# Django Admin Customization
+django-admin-interface~=1.2.0
+django-colorfield~=0.9.0
+
+# Image handling
+Pillow~=10.3.0

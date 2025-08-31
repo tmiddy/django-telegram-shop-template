@@ -1,0 +1,22 @@
+
+
+# Environments
+venv/
+.env
+media/
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+bot.log
+
+# IDE
+.idea/
+.vscode/
+.jpg
+.webp
+.png
