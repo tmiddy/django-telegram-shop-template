@@ -1,4 +1,4 @@
-# shop/models.py
+
 
 from django.db import models
 from django.db.models import Sum, F
@@ -90,9 +90,7 @@ class Cart(models.Model):
     def __str__(self):
         return f"Корзина пользователя {self.user}"
 
-    # ИСПРАВЛЕНО: @property total_price удалено,
-    # так как его вычисление перенесено в сервисный слой
-    # для асинхронной безопасности.
+
 
     class Meta:
         verbose_name = "Корзина"
@@ -148,7 +146,7 @@ class Order(models.Model):
     delivery_address = models.TextField(verbose_name="Адрес доставки")
     phone_number = models.CharField(max_length=20, verbose_name="Номер телефона")
     
-    # КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Используем Decimal('0.00') для значения по умолчанию
+
     shipping_cost = models.DecimalField(
         max_digits=10, 
         decimal_places=2, 
@@ -184,7 +182,7 @@ class Order(models.Model):
     class Meta:
         verbose_name = "Заказ"
         verbose_name_plural = "Заказы"
-        # УЛУЧШЕНИЕ: Добавляем сортировку по умолчанию, чтобы новые заказы были вверху
+
         ordering = ['-created_at']
 
 
@@ -246,7 +244,7 @@ class Mailing(models.Model):
     name = models.CharField(max_length=100, unique=True, verbose_name="Название рассылки")
     text = models.TextField(verbose_name="Текст сообщения")
     
-    # Интервал в днях
+
     min_days_interval = models.PositiveIntegerField(
         default=2,
         verbose_name="Мин. интервал (дней)",
@@ -258,7 +256,6 @@ class Mailing(models.Model):
         validators=[MinValueValidator(1)]
     )
 
-    # Временной промежуток для отправки
     start_time = models.TimeField(default='10:00', verbose_name="Начало отправки в (ЧЧ:ММ)")
     end_time = models.TimeField(default='20:00', verbose_name="Конец отправки в (ЧЧ:ММ)")
 

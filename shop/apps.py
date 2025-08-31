@@ -7,7 +7,7 @@ class ShopConfig(AppConfig):
     name = 'shop'
 
     def ready(self):
-        # Замените старый код на этот
+
         from .jobs_manager import scheduler, schedule_mailings_if_needed, MAILING_MANAGER_JOB_ID
         
         if not scheduler.running:

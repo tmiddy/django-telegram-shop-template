@@ -23,18 +23,14 @@ class Command(BaseCommand):
         """
         Основная функция, которая собирает и запускает приложение бота.
         """
-        # --- НОВЫЙ БЛОК: СОЗДАНИЕ REQUEST С УВЕЛИЧЕННЫМИ ТАЙМ-АУТАМИ ---
-        # Стандартные значения - 5.0 секунд, что слишком мало для long polling.
-        # Мы ставим 20 секунд на чтение, этого более чем достаточно.
+
         request = HTTPXRequest(
             connect_timeout=20.0,
             read_timeout=20.0, 
             write_timeout=20.0,
             pool_timeout=20.0
         )
-        # -----------------------------------------------------------------
 
-        # --- ИЗМЕНЕНИЕ ЗДЕСЬ: передаем наш объект request в builder ---
         application = Application.builder().token(settings.TELEGRAM_BOT_TOKEN).request(request).build()
 
         # --- ConversationHandler для оформления заказа ---
@@ -92,7 +88,7 @@ class Command(BaseCommand):
         application.add_handler(CommandHandler('start', handlers.start))
         application.add_handler(CommandHandler('info', handlers.show_user_info))
         application.add_handler(CommandHandler('basket', handlers.show_cart_command))
-        # --- ИЗМЕНЕНИЕ ЗДЕСЬ ---
+
         application.add_handler(CommandHandler('support', handlers.show_support_contacts))
         
         # --- Навигация по меню и каталогу ---

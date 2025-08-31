@@ -12,8 +12,7 @@ from html import escape
 
 logger = logging.getLogger('bot_logs')
 
-# Состояния для диалогов
-# ConversationHandler для оформления заказа
+
 GETTING_NAME, GETTING_PHONE, GETTING_ADDRESS, VERIFYING_DATA = range(4)
 # ConversationHandler для изменения данных
 CHOOSING_FIELD_TO_EDIT, GETTING_NEW_PHONE, GETTING_NEW_ADDRESS = range(4, 7)
@@ -57,7 +56,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
              if "message to edit not found" in str(e).lower():
                  await context.bot.send_message(chat_id=query.message.chat.id, text=text, reply_markup=reply_markup)
              else:
-                 # Логируем другие возможные ошибки, но не "роняем" бота
+
                  logger.warning(f"Error editing message on start: {e}")
 
     else: 

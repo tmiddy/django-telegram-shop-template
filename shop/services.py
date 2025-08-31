@@ -1,4 +1,4 @@
-# shop/services.py
+
 
 from asgiref.sync import sync_to_async
 from django.db import transaction
@@ -14,8 +14,8 @@ from yookassa import Payment
 import uuid
 from .yookassa_client import get_yookassa_client
 from telegram import Bot
-from django.conf import settings  # <--- ДОБАВЬТЕ ЭТУ СТРОКУ
-from telegram import Bot         # <--- И ЭТУ ТОЖЕ, если ее еще нет
+from django.conf import settings  
+from telegram import Bot        
 import asyncio   
 from decimal import Decimal 
 
@@ -64,7 +64,7 @@ def get_product_by_heroine_id(heroine_id: int) -> Product | None:
 
 @sync_to_async
 def get_variants_for_product(product_id: int):
-    # ИСПРАВЛЕНО: Добавлена глубокая загрузка product__heroine
+
     return list(
         ProductVariant.objects.select_related('product__heroine').filter(
             product_id=product_id,
@@ -134,7 +134,7 @@ def get_cart_for_user(user_id: int) -> Cart | None:
     ).filter(user__chat_id=user_id).first()
 
     if cart:
-        # Динамически добавляем атрибут total_price к объекту
+
         cart.total_price = cart.precalculated_total
 
     return cart
@@ -150,7 +150,7 @@ def remove_cart_item(item_id: int) -> bool:
 # --- Заказы ---
 
 @sync_to_async
-@transaction.atomic # Транзакция все еще важна для целостности создания заказа
+@transaction.atomic 
 def create_order_from_cart(user_id: int, user_data: dict) -> tuple[Order | None, str | None, str | None]:
     """
     Создает заказ со статусом PENDING и инициирует платеж в ЮKassa.
@@ -162,10 +162,10 @@ def create_order_from_cart(user_id: int, user_data: dict) -> tuple[Order | None,
         if not cart.items.exists():
             return None, None, "Ваша корзина пуста."
 
-        # Проверяем наличие всех товаров на складе ПЕРЕД созданием платежа
+   
         for item in cart.items.all():
             if item.variant.quantity < item.quantity:
-                # Используем .get_size_display() для человекочитаемого размера
+      
                 size_display = item.variant.get_size_display()
                 return None, None, f"Упс! Футболка «{item.variant.product.name}» размера {size_display} закончилась, пока вы оформляли заказ."
 
@@ -177,10 +177,10 @@ def create_order_from_cart(user_id: int, user_data: dict) -> tuple[Order | None,
             delivery_address=user_data['address'],
             phone_number=user_data['phone'],
             total_price=total_price,
-            status=Order.Status.PENDING # Явно указываем статус
+            status=Order.Status.PENDING 
         )
 
-        # Переносим товары из корзины в OrderItem, но не меняем сток
+        
         for item in cart.items.all():
             OrderItem.objects.create(
                 order=order,
@@ -202,7 +202,7 @@ def create_order_from_cart(user_id: int, user_data: dict) -> tuple[Order | None,
         order.payment_id = payment.id
         order.save()
         
-        # ВНИМАНИЕ: МЫ БОЛЬШЕ НЕ СПИСЫВАЕМ ТОВАРЫ И НЕ ОЧИЩАЕМ КОРЗИНУ ЗДЕСЬ
+       
 
         return order, payment.confirmation.confirmation_url, None
 
@@ -225,7 +225,7 @@ def save_user_message(user_id: int, text: str) -> Dialog:
     )
     
     dialog.has_unread_admin_messages = True
-    dialog.save() # Обновит last_message_time
+    dialog.save() 
     
     return dialog
 

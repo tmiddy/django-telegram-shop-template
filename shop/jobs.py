@@ -3,7 +3,7 @@
 import logging
 import telegram
 from django.conf import settings
-# Клавиатуры теперь будут создаваться динамически, если нужно
+
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 from .models import TelegramUser, Mailing # <-- Добавили Mailing
@@ -19,9 +19,7 @@ def send_mailing_message(mailing_id: int):
         bot = telegram.Bot(token=settings.TELEGRAM_BOT_TOKEN)
         users = TelegramUser.objects.all()
         
-        # Можно добавить логику для создания клавиатур на основе текста
-        # Например, если в тексте есть [[Кнопка|callback_data]]
-        # Но для простоты пока оставим одну стандартную кнопку
+
         keyboard = InlineKeyboardMarkup([
             [InlineKeyboardButton("❤ Рассказать случайную историю", callback_data="random_story")]
         ])

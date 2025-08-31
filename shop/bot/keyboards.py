@@ -1,4 +1,3 @@
-# shop/bot/keyboards.py
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup, KeyboardButton
 from ..models import Product, Heroine
@@ -37,7 +36,6 @@ def heroine_card_keyboard(product_id: int) -> InlineKeyboardMarkup:
 def size_selection_keyboard(variants, product: Product) -> InlineKeyboardMarkup:
     """
     Клавиатура для выбора размера.
-    ИСПРАВЛЕНО: Принимает объект product, а не product_id.
     """
     keyboard = [[InlineKeyboardButton(f"Размер: {v.get_size_display()} ({v.price} ₽)", callback_data=f"add_variant_{v.id}")] for v in variants]
     keyboard.append([InlineKeyboardButton("🔙 Назад", callback_data=f'heroine_{product.heroine.id}')])

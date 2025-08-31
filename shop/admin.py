@@ -11,7 +11,7 @@ import telegram
 
 from .models import (
     TelegramUser, Heroine, Product, ProductVariant, Order, ProductImage,
-    Cart, CartItem, OrderItem, Dialog, Message, Mailing # <-- Добавили Mailing
+    Cart, CartItem, OrderItem, Dialog, Message, Mailing 
 )
 
 
@@ -127,7 +127,7 @@ class DialogAdmin(admin.ModelAdmin):
         urls = super().get_urls()
         custom_urls = [
             path('<int:dialog_id>/chat/', self.admin_site.admin_view(self.chat_view), name='shop_dialog_chat'),
-            # URL для редактирования и удаления сообщений
+
             path('message/<int:message_id>/edit/', self.admin_site.admin_view(self.edit_message_view), name='shop_message_edit'),
             path('message/<int:message_id>/delete/', self.admin_site.admin_view(self.delete_message_view), name='shop_message_delete'),
         ]
@@ -145,7 +145,7 @@ class DialogAdmin(admin.ModelAdmin):
                     self.message_user(request, "Сообщение успешно отправлено.", level=messages.SUCCESS)
                 else:
                     self.message_user(request, "Не удалось отправить сообщение в Telegram.", level=messages.ERROR)
-                dialog.save() # Обновляет last_message_time
+                dialog.save() 
             return redirect(request.path_info)
 
         if dialog.has_unread_admin_messages:
@@ -162,7 +162,6 @@ class DialogAdmin(admin.ModelAdmin):
         return render(request, 'admin/shop/dialog/chat_view.html', context)
     
     def edit_message_view(self, request, message_id):
-        # Редактировать можно только сообщения админа
         message = get_object_or_404(Message, pk=message_id, is_from_user=False)
         dialog_id = message.dialog.pk
         

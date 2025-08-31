@@ -14,14 +14,10 @@
     }
     .chat-messages {
         flex-grow: 1;
-        overflow-y: auto; /* <--- Вот наш ползунок прокрутки */
+        overflow-y: auto; 
         padding: 10px;
         background-color: #f9f9f9;
     }
-
-    /* ---- КЛЮЧЕВЫЕ ИЗМЕНЕНИЯ ЗДЕСЬ ---- */
-    /* Убираем flexbox из родителя, чтобы wrapper вел себя как обычный блок */
-    /* .messages-wrapper мы вообще удалим из CSS, он не нужен */
 
     .message {
         position: relative;
@@ -29,30 +25,30 @@
         padding: 8px 12px;
         border-radius: 18px;
         max-width: 70%;
-        width: fit-content; /* Чтобы блок был по размеру текста */
+        width: fit-content;
         word-wrap: break-word;
         color: #000;
-        clear: both; /* Очищаем обтекание для каждого нового сообщения */
+        clear: both; 
     }
     .message.user {
         background-color: #e1ffc7;
-        float: left; /* <-- Сообщения пользователя слева */
+        float: left;
         border-bottom-left-radius: 4px;
     }
     .message.admin {
         background-color: #fff;
         border: 1px solid #eee;
-        float: right; /* <-- Сообщения админа справа */
+        float: right; 
         border-bottom-right-radius: 4px;
     }
-    /* ------------------------------------ */
+
 
     .message-time {
         font-size: 0.75em;
         color: #666;
         margin-top: 4px;
         text-align: right;
-        display: block; /* Убедимся, что время на новой строке */
+        display: block; 
     }
     .reply-form {
         padding: 10px;
@@ -87,7 +83,6 @@
 
 <div class="chat-container">
     <div class="chat-messages" id="chat-messages">
-        <!-- Убираем messages-wrapper, он мешал прокрутке -->
         {% for message in messages %}
         <div class="message {% if message.is_from_user %}user{% else %}admin{% endif %}">
             <div class="message-actions">
@@ -100,7 +95,6 @@
             <div class="message-time">{{ message.created_at|date:"d M, H:i" }}</div>
         </div>
         {% endfor %}
-        <!-- Этот пустой div нужен, чтобы очистить float последнего элемента -->
         <div style="clear: both;"></div>
     </div>
     <form method="post" class.reply-form">
@@ -113,7 +107,6 @@
 <p><a href="{% url 'admin:shop_dialog_changelist' %}">← Назад к списку диалогов</a></p>
 
 <script>
-    // Скрипт для автоматической прокрутки чата вниз при загрузке
     var chat = document.getElementById('chat-messages');
     chat.scrollTop = chat.scrollHeight;
 </script>
