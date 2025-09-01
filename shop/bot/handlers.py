@@ -121,8 +121,8 @@ async def show_support_contacts(update: Update, context: ContextTypes.DEFAULT_TY
     """Отправляет контакты поддержки."""
     text = (
         "<b>Служба поддержки</b>\n\n"
-        "По вопросам товара обращаться: @T_middy\n"
-        "По техническим вопросам обращаться: @T_middy\n\n"
+        "По вопросам товара обращаться: \n"
+        "По техническим вопросам обращаться: \n\n"
         "Или просто напишите ваш вопрос прямо в этот чат, и мы вам ответим!"
     )
     
@@ -276,7 +276,7 @@ async def show_print_for_story(update: Update, context: ContextTypes.DEFAULT_TYP
 async def about_project(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
-    await query.edit_message_text(text="Мерч Марии Беляевой", reply_markup=keyboards.about_project_keyboard())
+    await query.edit_message_text(text="Мерч ", reply_markup=keyboards.about_project_keyboard())
 
 
 # --- ЛОГИКА КОРЗИНЫ ---
